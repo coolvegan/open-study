@@ -13,3 +13,4 @@ hkdf.workspace = true
 rand.workspace = true
 rusqlite.workspace = true
 tar.workspace = true
+p256 = { version = "0.13", features = ["ecdsa"] }

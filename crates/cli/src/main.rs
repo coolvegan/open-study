@@ -194,14 +194,126 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             std::fs::write(dir.join("study.db"), plain)?;
             println!("restore: {} -> {}", file, dir.display());
         }
+        "rotate" => {
+            let dir = dir_arg(&args, 1)?;
+            let mut s = store(&dir)?;
+            let new_kek = studytech_core::crypto::random_key();
+            let n = s.rotate_kek(new_kek)?;
+            std::fs::write(dir.join("kek.bin"), new_kek)?;
+            println!("rotation: {n} Schlüssel neu verpackt");
+        }
+        "bench" => {
+            let dir = dir_arg(&args, 1)?;
+            let count: usize = args.get(2).and_then(|v| v.parse().ok()).unwrap_or(10_000);
+            bench(&dir, count)?;
+        }
+        "anchor" => {
+            let archive_path = args.get(1).ok_or("Archivpfad fehlt")?;
+            let anchor_path = args.get(2).ok_or("Ankerpfad fehlt")?;
+            anchor(archive_path, anchor_path)?;
+        }
+        "verify-anchor" => {
+            let archive_path = args.get(1).ok_or("Archivpfad fehlt")?;
+            let anchor_path = args.get(2).ok_or("Ankerpfad fehlt")?;
+            verify_anchor(archive_path, anchor_path)?;
+        }
         "demo" => {
             let dir = dir_arg(&args, 1)?;
             demo(&dir)?;
         }
         _ => {
-            println!("studytech <init|enroll|add|seed|export|verify|odm|shred|backup|restore|demo> <dir> [args]");
+            println!("studytech <init|enroll|add|seed|export|verify|odm|shred|backup|restore|rotate|bench|anchor|verify-anchor|demo> ...");
         }
     }
+    Ok(())
+}
+
+fn bench(dir: &Path, count: usize) -> Result<(), Box<dyn std::error::Error>> {
+    std::fs::create_dir_all(dir)?;
+    let s = store(dir)?;
+    s.put_form(&demo_form())?;
+    let subject = s.enroll("Z01")?;
+    let started = std::time::Instant::now();
+    for i in 0..count {
+        let event = make_event(
+            &subject,
+            "V1",
+            items(&[
+                ("VITAL.SYS", &(100 + (i % 60)).to_string()),
+                ("VITAL.DIA", &(60 + (i % 40)).to_string()),
+                ("VITAL.HR", &(50 + (i % 70)).to_string()),
+                ("SYMP.DYSPNEA", "false"),
+            ]),
+        );
+        s.append_event(event)?;
+    }
+    let elapsed = started.elapsed();
+    println!(
+        "bench: {count} Ereignisse in {:.2}s ({:.0}/s)",
+        elapsed.as_secs_f64(),
+        count as f64 / elapsed.as_secs_f64()
+    );
+    Ok(())
+}
+
+fn anchor(archive_path: &str, anchor_path: &str) -> Result<(), Box<dyn std::error::Error>> {
+    use std::io::Write;
+    let bytes = std::fs::read(archive_path)?;
+    let report = archive::verify(&bytes)?;
+    if !report.ok {
+        return Err("Archiv ist nicht integer, kein Anker".into());
+    }
+    let prev = std::fs::read_to_string(anchor_path)
+        .ok()
+        .and_then(|s| s.lines().last().map(str::to_string))
+        .and_then(|line| serde_json::from_str::<serde_json::Value>(&line).ok())
+        .and_then(|v| v.get("hash").and_then(|h| h.as_str()).map(str::to_string))
+        .unwrap_or_else(|| "0".repeat(64));
+    let at = now();
+    let payload = format!("{prev}|{at}|{}", report.merkle_root);
+    use sha2::{Digest, Sha256};
+    let hash = studytech_core::pseudonym::hex(&Sha256::digest(payload.as_bytes()));
+    let line = serde_json::json!({
+        "at": at, "merkle_root": report.merkle_root, "prev": prev, "hash": hash
+    });
+    let mut file = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(anchor_path)?;
+    writeln!(file, "{line}")?;
+    println!("anker: {} -> {}", report.merkle_root, anchor_path);
+    Ok(())
+}
+
+fn verify_anchor(archive_path: &str, anchor_path: &str) -> Result<(), Box<dyn std::error::Error>> {
+    use sha2::{Digest, Sha256};
+    let bytes = std::fs::read(archive_path)?;
+    let report = archive::verify(&bytes)?;
+    let content = std::fs::read_to_string(anchor_path)?;
+    let mut found = false;
+    let mut prev = "0".repeat(64);
+    for line in content.lines() {
+        let v: serde_json::Value = serde_json::from_str(line)?;
+        let at = v["at"].as_str().unwrap_or_default();
+        let root = v["merkle_root"].as_str().unwrap_or_default();
+        let claimed = v["hash"].as_str().unwrap_or_default();
+        if v["prev"].as_str().unwrap_or_default() != prev {
+            return Err("Anker-Kette gebrochen".into());
+        }
+        let payload = format!("{prev}|{at}|{root}");
+        let hash = studytech_core::pseudonym::hex(&Sha256::digest(payload.as_bytes()));
+        if hash != claimed {
+            return Err("Anker-Hash ungültig".into());
+        }
+        if root == report.merkle_root {
+            found = true;
+        }
+        prev = hash.to_string();
+    }
+    if !found {
+        return Err("Archiv-Root ist in keinem Anker enthalten (Rollback?)".into());
+    }
+    println!("anker: ok, Root im Verlauf enthalten");
     Ok(())
 }
 

@@ -14,14 +14,14 @@ Studienplattform für patientenberichtete und klinische Daten. Phase 1 ist bewus
 **observativ, ein Zentrum, keine Randomisierung, kein Blinding, kein Notar, keine TTP.**
 
 **Software:** Der P1-Kern läuft — Erfassung, AES-256, Archiv, Go-Verifier, Backup,
-Docker. 38 von 118 Anforderungen erfüllt, 35 teilweise, 45 offen. Details:
+Docker. 56 von 118 Anforderungen erfüllt, 32 teilweise, 30 offen. Details:
 [delivery-report.md](delivery-report.md).
 
 Vorhanden: eine vollständige Spezifikation, 118 Anforderungen mit Abnahmekriterien,
 Sicherheits- und Speicherkonzept, Schlüsselrituale, Zugriffsmatrix, Supply-Chain-Analyse,
 Risikoakzeptanz, Rollenmodell.
 
-Nicht vorhanden: Site-Konsole, Queries, Consent, Verträge, Unterschriften, Besetzungen.
+Nicht vorhanden: Papier-CRF, externer Zeitanker, Verträge, Unterschriften, Besetzungen.
 
 ---
 

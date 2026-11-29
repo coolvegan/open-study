@@ -5,9 +5,11 @@ pub mod backup;
 pub mod canonical;
 pub mod crypto;
 pub mod event;
+pub mod identity;
 pub mod odm;
 pub mod pseudonym;
 pub mod schema;
+pub mod sig;
 pub mod store;
 
 use std::fmt;

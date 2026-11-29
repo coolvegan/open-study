@@ -49,3 +49,14 @@ button:disabled { opacity: .45; cursor: default; }
 #status.error { color: var(--danger); }
 #status.ok { color: var(--accent); }
 footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20px 32px; }
+
+.check { display: flex; gap: 10px; align-items: center; font-weight: 400; margin: 10px 0; }
+.history { list-style: none; padding: 0; margin: 8px 0 20px; color: var(--muted); font-size: 15px; }
+.history li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+h2.small { font-size: 16px; margin: 22px 0 4px; color: var(--muted); font-weight: 600; }
+.danger { color: var(--danger); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 13px; }
+.row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.small-input { padding: 8px 10px; font-size: 15px; }

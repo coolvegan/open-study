@@ -233,6 +233,7 @@ mod tests {
             ciphertext: vec![1, 2, 3],
             prev_hash: "0".repeat(64),
             hash: String::new(),
+            request_id: None,
         };
         s.hash = s.digest().unwrap();
         s

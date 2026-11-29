@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Studytech — Zentrums-Konsole</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header>
+  <h1>Zentrums-Konsole</h1>
+  <p class="sub">Teilnehmer, Queries, SDV, Export</p>
+</header>
+
+<main>
+  <section class="card" id="login">
+    <label for="admin">Admin-Token</label>
+    <input id="admin" type="password" autocomplete="off">
+    <button id="connect">Verbinden</button>
+    <p class="hint">Token aus der Server-Konfiguration. Kein Patientenname, keine Diagnose.</p>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="card">
+      <div class="row">
+        <span class="pill" id="metrics">—</span>
+        <button id="logout" class="link">abmelden</button>
+      </div>
+      <div class="actions">
+        <button id="export">Archiv exportieren</button>
+        <button id="monitor" class="secondary">Monitor-Link erzeugen</button>
+      </div>
+      <p class="hint" id="monitor-out"></p>
+    </div>
+
+    <section class="card">
+      <h2 class="small">Teilnehmer</h2>
+      <table>
+        <thead><tr><th>Pseudonym</th><th>Zentrum</th><th>Ereignisse</th><th>Gerät</th><th>Consent</th><th>Status</th><th></th></tr></thead>
+        <tbody id="subjects"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2 class="small">Query öffnen</h2>
+      <div class="actions">
+        <input id="q-event" class="small-input" placeholder="Ereignis-ID">
+        <input id="q-item" class="small-input" placeholder="Item (z. B. VITAL.SYS)">
+        <input id="q-msg" class="small-input" placeholder="Rückfrage">
+        <button id="q-open">Öffnen</button>
+      </div>
+      <table>
+        <thead><tr><th>#</th><th>Ereignis</th><th>Item</th><th>Status</th><th>Rückfrage</th><th>Antwort</th><th></th></tr></thead>
+        <tbody id="queries"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2 class="small">SDV erfassen</h2>
+      <div class="actions">
+        <input id="sdv-event" class="small-input" placeholder="Ereignis-ID">
+        <input id="sdv-item" class="small-input" placeholder="Item">
+        <select id="sdv-result" class="small-input">
+          <option value="ok">ok</option>
+          <option value="abweichung">Abweichung</option>
+          <option value="nicht_geprueft">nicht geprüft</option>
+        </select>
+        <button id="sdv-save">Speichern</button>
+      </div>
+      <p class="hint" id="sdv-out"></p>
+    </section>
+  </section>
+</main>
+
+<footer><p>Nur pseudonyme Daten. Keine Diagnosen, keine Auswertung.</p></footer>
+<script src="/console.js"></script>
+</body>
+</html>

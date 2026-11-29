@@ -1,0 +1,131 @@
+# Kubernetes-Manifeste für Phase 2. Ein Namespace pro Studie.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: studytech
+---
+apiVersion: v1
+kind: PVC
+metadata:
+  name: studytech-data
+  namespace: studytech
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: studytech
+  namespace: studytech
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: studytech }
+  template:
+    metadata:
+      labels: { app: studytech }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: app
+          image: studytech/app:dev
+          ports: [{ containerPort: 8080 }]
+          env:
+            - name: STUDY_DIR
+              value: /srv/studytech/data
+            - name: BIND
+              value: 0.0.0.0:8080
+            - name: ADMIN_TOKEN
+              valueFrom:
+                secretKeyRef: { name: studytech-admin, key: token }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          volumeMounts:
+            - { name: data, mountPath: /srv/studytech/data }
+            - { name: tmp, mountPath: /tmp }
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: "1", memory: 512Mi }
+          readinessProbe:
+            httpGet: { path: /health, port: 8080 }
+          livenessProbe:
+            httpGet: { path: /health, port: 8080 }
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: studytech-data }
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: studytech
+  namespace: studytech
+spec:
+  selector: { app: studytech }
+  ports: [{ port: 80, targetPort: 8080 }]
+---
+# Nur der Ingress darf die App erreichen; keine Datenbank-Services.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: studytech-ingress-only
+  namespace: studytech
+spec:
+  podSelector: { matchLabels: { app: studytech } }
+  policyTypes: ["Ingress", "Egress"]
+  ingress:
+    - from:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: ingress-nginx } }
+      ports: [{ port: 8080 }]
+  egress:
+    - to: [{ namespaceSelector: {} }]
+      ports: [{ port: 53, protocol: UDP }]
+---
+# Tägliches Backup in ein separates Volume (Backup-Schlüssel separat verwahren).
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: studytech-backup
+  namespace: studytech
+spec:
+  schedule: "17 2 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: backup
+              image: studytech/app:dev
+              command: ["/bin/sh", "-c"]
+              args:
+                - studytech-cli backup /srv/studytech/data /backup/study-$(date +%Y%m%dT%H%M%S).stb
+              volumeMounts:
+                - { name: data, mountPath: /srv/studytech/data }
+                - { name: backup, mountPath: /backup }
+          volumes:
+            - name: data
+              persistentVolumeClaim: { claimName: studytech-data }
+            - name: backup
+              persistentVolumeClaim: { claimName: studytech-backup }
+---
+apiVersion: v1
+kind: PVC
+metadata:
+  name: studytech-backup
+  namespace: studytech
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 10Gi

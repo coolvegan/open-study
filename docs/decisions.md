@@ -50,7 +50,8 @@ Bedenken nicht ausräumen, wird es als Restrisiko im Register geführt — nicht
 | I-13 | Deployment: Compose in P1, Kubernetes ab P2, gemeinsames Image | I | ja |
 | I-14 | Backup nach 3-2-1-1-0, eigener Backup-Schlüssel, monatlicher Restore | I | ja |
 | I-15 | P1-Referenz nutzt eingebettetes SQLite statt Postgres | I | ja |
-| I-16 | Auth im Durchstich: Admin-Token und Subjekt-Token, keine Gerätesignatur | I | ja |
+| I-16 | Auth: ECDSA-P-256-Gerätesignatur; Admin-Token für Konsole | I | ja |
+| I-17 | Integritätsanker lokal mit Hashkette; RFC-3161 folgt mit Vertrag | I | ja |
 | O-01 | Phase-1-Scope unterschreiben (Indikation, Land, Zentrum) | O | — |
 | O-02 | Rollen besetzen: PI, DPO, QA, zweiter Operateur | O | — |
 | O-03 | Budget und Zeitrahmen freigeben | O | — |
@@ -172,6 +173,18 @@ jederzeitiger Vollexport, Support mit 15-Minuten-Ziel und Exit-Klausel. Der Expo
 damit kein Feature, sondern die Versicherung des Kunden. **Restrisiko:** Support kostet
 Geld und ist im Budget O-03 noch nicht abgebildet.
 
+### I-17 — Anker lokal, TSA später
+
+**These (PL):** Ein externer Zeitstempel braucht einen Vertrag; für P1 genügt eine Kette.
+
+**Antithese (RR):** Ohne externen Anker ist ein Rollback auf einen älteren Stand nicht
+erkennbar.
+
+**Synthese (TB):** Ankerdatei mit Hashkette (`prev|at|root`), die außerhalb des Hosts
+kopiert wird. Sie erkennt Rollback, solange die Ankerdatei nicht mit zurückgesetzt wird.
+RFC-3161 ist als nächster Schritt dokumentiert. **Restrisiko:** Wer Host und Anker
+kontrolliert, kann beides zurücksetzen.
+
 ### I-15 — Eingebettetes SQLite in P1
 
 **These (PL):** Postgres ist die dokumentierte Zielarchitektur; ein Wechsel später kostet.
@@ -191,10 +204,10 @@ Postgres-Adapter ist ein zweiter Implementierungspfad ohne Änderung der Domäne
 **Antithese (RR):** Ohne Gerätesignatur ist REQ-ENR-05 nicht erfüllt, und ein Token ist
 kein Nachweis.
 
-**Synthese (TB):** Subjekt-Token und Admin-Token, klar als Stub markiert, mit Audit. Die
-Gerätesignatur (WebCrypto, nicht extrahierbar) bleibt offen und ist vor Patientendaten
-Pflicht. **Restrisiko:** Jeder mit dem Pseudonym kann schreiben — deshalb keine
-Patientendaten bis zur Signatur.
+**Synthese (TB):** Gerätesignatur mit ECDSA P-256 und nicht-extrahierbarem WebCrypto-
+Schlüssel; jede Anfrage signiert Methode, Pfad, Zeit, Request-ID und Body. Der
+Admin-Token bleibt für die Konsole. **Restrisiko:** Recovery-Code ist der einzige
+Wiederanlauf; er wird einmalig verbraucht.
 
 ### I-13 — Compose in P1, Kubernetes ab P2
 
