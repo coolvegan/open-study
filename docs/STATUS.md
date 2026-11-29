@@ -31,6 +31,7 @@ Nicht vorhanden: Code, Tests, Verträge, Unterschriften, Besetzungen.
 | Verschlüsselung | AES-256 überall, per-Patient-DEK, zwei Wraps ab P3 |
 | Speicher | Postgres nur über Socket; Archiv als tar + NDJSON |
 | Supply Chain | Baseline plus dokumentierte Risikoakzeptanz |
+| Adoption | Parallelbetrieb, Vollexport, Support, Exit sind P1-Anforderungen |
 | Rollen | technische Leitung ja; klinischer Sponsor, DPO, QA nein |
 
 Details und Begründungen: [decisions.md](decisions.md).
@@ -39,9 +40,10 @@ Details und Begründungen: [decisions.md](decisions.md).
 
 ## 3. Was ich ohne Rückfrage entschieden habe
 
-Elf Punkte, alle umkehrbar und alle mit Restrisiko notiert — zum Beispiel
+Zwölf Punkte, alle umkehrbar und alle mit Restrisiko notiert — zum Beispiel
 Aggregationsschwelle k = 10, Sponsor ohne Login in P1, Freitext standardmäßig aus,
-keine Kompakierung in P1, Anker doppelt (Zeitstempel plus WORM).
+keine Kompakierung in P1, Anker doppelt (Zeitstempel plus WORM), Adoption als
+P1-Anforderung (Parallelbetrieb, Export, Support, Exit).
 
 Wenn dir eine davon nicht passt: sag die ID, sie wird geändert. Keine Diskussion nötig.
 

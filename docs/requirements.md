@@ -285,6 +285,7 @@ P1 gilt als abgenommen, wenn **alle** Muss-Anforderungen der Phase P1 erfüllt s
 - [ ] Tamper-Matrix vollständig fail-closed besteht
 - [ ] DSFA, Löschkonzept und MDR-Memo vorliegen
 - [ ] die drei Gate-1-Nachweise (Scope-Seite, Blank-CRF, PI-Zusage) dokumentiert sind
+- [ ] die Adoptionsanforderungen aus §21 erfüllt sind (Parallelbetrieb, Export, Support, Exit)
 
 **Nicht** Teil der P1-Abnahme: Zwei-Zentren-Betrieb, Poolweg, Blinding, Notar, TTP,
 Multi-Country. Diese stehen in Abschnitt 18.
@@ -336,6 +337,33 @@ Risikobewertung und einen Eintrag in der Traceability-Matrix.
 | Betrieb | REQ-OPS-01…08 | T-OPS-01…08 |
 | NFR | REQ-NFR-01…06 | T-NFR-01…06 |
 | Regulatorik | REQ-REG-01…06 | Inspektion |
+| Adoption | REQ-ADP-01…13 | T-ADP-01…13, Demonstration |
 
 **Regel:** Kein Test ohne Anforderung, keine Anforderung ohne Test. Abweichungen sind
 Lücken und werden im Validierungsdossier als solche geführt.
+
+---
+
+## 21. Adoption und Wechsel
+
+Grundlage: [adoption.md](adoption.md). Diese Anforderungen sind Teil der P1-Abnahme — ein
+Wechsel, der nicht stattfindet, entwertet alle technischen Anforderungen.
+
+| ID | Anforderung | Phase | Prio | Abnahme | Prüfung |
+|---|---|---|---|---|---|
+| REQ-ADP-01 | Das System MUSS Parallelbetrieb ermöglichen: Papier bleibt Source, bis das Zentrum schriftlich freigibt. | P1 | M | Ein Zentrum kann drei Monate parallel arbeiten, ohne Entscheidungszwang. | D |
+| REQ-ADP-02 | Das System MUSS einen Papier-Fallback mit auditfähigem Übertragungsweg bereitstellen (drucken, erfassen, `source=paper`, `entered_by`, `transcribed_at`). | P1 | M | Netzausfall während einer Visite führt nicht zum Datenverlust. | T |
+| REQ-ADP-03 | Das System MUSS jederzeit einen vollständigen Export in offenem Format liefern, ohne Ticket und ohne Freigabe. | P1 | M | Export dauert ohne Support unter einer Stunde und ist vollständig. | T |
+| REQ-ADP-04 | Das System MUSS ODM mit den Variablen des Zentrums exportieren und einen Roundtrip gegen das Zielsystem bestehen. | P1 | M | Das Zentrum akzeptiert den Export ohne Nachbesserung. | T |
+| REQ-ADP-05 | Der Support MUSS während der Visitenzeit erreichbar sein: benannter Kontakt, Rückruf, 15 Minuten Zielzeit. | P1 | M | Testanruf während einer simulierten Visite wird within 15 min beantwortet. | D |
+| REQ-ADP-06 | Das System SOLLTE eine Vor-Ort-Schulung (zwei halbe Tage) plus eine Woche Begleitung vorsehen. | P1 | S | Schulungsprotokoll und Begleitungsplan liegen vor. | I |
+| REQ-ADP-07 | Es MUSS ein Referenzzentrum gleicher Größe benannt sein, das ohne Vertrieb anrufbar ist. | P1 | M | Name und Einwilligung zur Referenz liegen vor. | I |
+| REQ-ADP-08 | Es MUSS eine Audit-Trail-Demo gegen echte Prüferfragen geben (vier Stunden, ohne Skript). | P1 | M | Demo protokolliert; Prüferfragen beantwortet. | D |
+| REQ-ADP-09 | Der Migrationsaufwand MUSS in Kundenstunden ausgewiesen werden, nicht in Anbieterstunden. | P1 | M | Aufwandsplan liegt vor und ist vom Zentrum bestätigt. | I |
+| REQ-ADP-10 | Der Vertrag MUSS eine Exit-Klausel enthalten: 30 Tage Kündigung, Daten in 10 Tagen, offenes Format. | P1 | M | Klausel ist im Vertragsentwurf enthalten. | I |
+| REQ-ADP-11 | Der Vertrag DARF keine automatische Verlängerung und keine Modulpreise enthalten. | P1 | M | Vertragsentwurf geprüft. | I |
+| REQ-ADP-12 | Das System DARF keine Nutzung von Patientengeräten erzwingen; Papier bleibt für Patienten zulässig. | P1 | M | Eine Studie ohne Patientengerät ist vollständig möglich. | I |
+| REQ-ADP-13 | Das System MUSS die 90-Tage-Messung ermöglichen: Zeit pro Visit, Query-Latenz, Transkriptionsfehler. | P1 | M | Messgrößen sind im Pilot definiert und erhoben. | D |
+
+**Regel:** Kein Pilotstart ohne REQ-ADP-01, -03 und -05. Das sind die drei Bedingungen,
+an denen der Kunde den Wechsel abbricht.

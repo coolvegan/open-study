@@ -46,6 +46,7 @@ Bedenken nicht ausräumen, wird es als Restrisiko im Register geführt — nicht
 | I-09 | RTO 8 h / RPO 24 h als vorläufige Zielwerte | I | ja |
 | I-10 | CSV in P1, PDF/A erst P2 | I | ja |
 | I-11 | ISO 13485 als Prüfliste, **keine** Zertifizierung | I | ja |
+| I-12 | Adoption ist Teil von P1: Parallelbetrieb, Export, Support, Exit | I | ja |
 | O-01 | Phase-1-Scope unterschreiben (Indikation, Land, Zentrum) | O | — |
 | O-02 | Rollen besetzen: PI, DPO, QA, zweiter Operateur | O | — |
 | O-03 | Budget und Zeitrahmen freigeben | O | — |
@@ -153,6 +154,19 @@ gesetzt, nicht verhandelt — Bestätigung durch den Sponsor steht aus (O-03).
 **Antithese (RR):** Ein Zentrum will einen lesbaren Visitenbericht.
 
 **Synthese:** CSV für Betrieb, PDF/A erst mit dem Papier-Regelbetrieb in P2.
+
+### I-12 — Adoption ist Teil von P1, nicht Marketing danach
+
+**These (PL):** Der Kunde will das System, sobald es besser ist. Funktionsumfang überzeugt.
+
+**Antithese (RR):** Der Kunde wechselt nicht wegen Funktionen, sondern wegen
+Reversibilität. Ohne Papier-Fallback, Vollexport und Support während der Visite
+unterschreibt er nicht — unabhängig von der Qualität.
+
+**Synthese (TB):** Vier Bausteine werden Pflichtanforderungen in P1: Parallelbetrieb,
+jederzeitiger Vollexport, Support mit 15-Minuten-Ziel und Exit-Klausel. Der Export ist
+damit kein Feature, sondern die Versicherung des Kunden. **Restrisiko:** Support kostet
+Geld und ist im Budget O-03 noch nicht abgebildet.
 
 ### I-11 — ISO 13485 als Prüfliste
 
