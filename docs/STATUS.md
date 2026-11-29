@@ -13,11 +13,15 @@ Diese Seite ist der Einstieg. Wer 15 Minuten hat, liest nur sie und
 Studienplattform für patientenberichtete und klinische Daten. Phase 1 ist bewusst klein:
 **observativ, ein Zentrum, keine Randomisierung, kein Blinding, kein Notar, keine TTP.**
 
-Vorhanden: eine vollständige Spezifikation, 100 Anforderungen mit Abnahmekriterien,
+**Software:** Der P1-Kern läuft — Erfassung, AES-256, Archiv, Go-Verifier, Backup,
+Docker. 38 von 118 Anforderungen erfüllt, 35 teilweise, 45 offen. Details:
+[delivery-report.md](delivery-report.md).
+
+Vorhanden: eine vollständige Spezifikation, 118 Anforderungen mit Abnahmekriterien,
 Sicherheits- und Speicherkonzept, Schlüsselrituale, Zugriffsmatrix, Supply-Chain-Analyse,
 Risikoakzeptanz, Rollenmodell.
 
-Nicht vorhanden: Code, Tests, Verträge, Unterschriften, Besetzungen.
+Nicht vorhanden: Site-Konsole, Queries, Consent, Verträge, Unterschriften, Besetzungen.
 
 ---
 

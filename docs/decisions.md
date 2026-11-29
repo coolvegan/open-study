@@ -49,6 +49,8 @@ Bedenken nicht ausräumen, wird es als Restrisiko im Register geführt — nicht
 | I-12 | Adoption ist Teil von P1: Parallelbetrieb, Export, Support, Exit | I | ja |
 | I-13 | Deployment: Compose in P1, Kubernetes ab P2, gemeinsames Image | I | ja |
 | I-14 | Backup nach 3-2-1-1-0, eigener Backup-Schlüssel, monatlicher Restore | I | ja |
+| I-15 | P1-Referenz nutzt eingebettetes SQLite statt Postgres | I | ja |
+| I-16 | Auth im Durchstich: Admin-Token und Subjekt-Token, keine Gerätesignatur | I | ja |
 | O-01 | Phase-1-Scope unterschreiben (Indikation, Land, Zentrum) | O | — |
 | O-02 | Rollen besetzen: PI, DPO, QA, zweiter Operateur | O | — |
 | O-03 | Budget und Zeitrahmen freigeben | O | — |
@@ -169,6 +171,30 @@ unterschreibt er nicht — unabhängig von der Qualität.
 jederzeitiger Vollexport, Support mit 15-Minuten-Ziel und Exit-Klausel. Der Export ist
 damit kein Feature, sondern die Versicherung des Kunden. **Restrisiko:** Support kostet
 Geld und ist im Budget O-03 noch nicht abgebildet.
+
+### I-15 — Eingebettetes SQLite in P1
+
+**These (PL):** Postgres ist die dokumentierte Zielarchitektur; ein Wechsel später kostet.
+
+**Antithese (RR):** Ein DB-Server ist ein Listener, ein Backup-Problem und ein
+Betriebsdienst. In P1 mit einem Zentrum ist das reiner Aufwand.
+
+**Synthese (TB):** Die Referenzimplementierung nutzt SQLite ohne Netzwerk-Listener; das
+erfüllt REQ-OPS-01 strenger als Postgres. Der Speicher ist über `Store` gekapselt, ein
+Postgres-Adapter ist ein zweiter Implementierungspfad ohne Änderung der Domäne.
+**Restrisiko:** Zwei Speicher-Implementierungen, sobald P2 kommt.
+
+### I-16 — Auth-Stub im Durchstich
+
+**These (PL):** Für den Durchstich genügt ein Token.
+
+**Antithese (RR):** Ohne Gerätesignatur ist REQ-ENR-05 nicht erfüllt, und ein Token ist
+kein Nachweis.
+
+**Synthese (TB):** Subjekt-Token und Admin-Token, klar als Stub markiert, mit Audit. Die
+Gerätesignatur (WebCrypto, nicht extrahierbar) bleibt offen und ist vor Patientendaten
+Pflicht. **Restrisiko:** Jeder mit dem Pseudonym kann schreiben — deshalb keine
+Patientendaten bis zur Signatur.
 
 ### I-13 — Compose in P1, Kubernetes ab P2
 

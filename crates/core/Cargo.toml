@@ -1,0 +1,15 @@
+[package]
+name = "studytech-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+aes-gcm.workspace = true
+hkdf.workspace = true
+rand.workspace = true
+rusqlite.workspace = true
+tar.workspace = true

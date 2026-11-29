@@ -5,3 +5,9 @@ node_modules/
 *.db-shm
 *.db-wal
 .DS_Store
+
+# Laufzeitdaten
+/data/
+backups/
+*.stb
+*.tar

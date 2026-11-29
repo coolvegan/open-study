@@ -1,0 +1,33 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: studytech/app:dev
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp"]
+    environment:
+      STUDY_DIR: /srv/studytech/data
+      BIND: 0.0.0.0:8080
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?ADMIN_TOKEN setzen}
+    volumes:
+      - study-data:/srv/studytech/data
+    networks: [internal]
+    # kein ports: – die App ist nur über den Proxy erreichbar
+
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [app]
+    ports: ["8080:80"]
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+    networks: [internal]
+
+volumes:
+  study-data:
+
+networks:
+  internal:
+    driver: bridge

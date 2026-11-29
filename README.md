@@ -7,6 +7,25 @@ getrennte Identitäten, papierkompatible CRFs, DSGVO-tauglich.
 
 **Einstieg:** [docs/STATUS.md](docs/STATUS.md) (15 Minuten) · [docs/decisions.md](docs/decisions.md)
 
+## Schnellstart
+
+```bash
+cargo run -p studytech-cli -- demo /tmp/st-demo   # Erfassung → Archiv → Manipulation → Shredding
+cargo run -p studytech-server                    # PWA auf http://127.0.0.1:8080
+./deploy/restore-drill.sh                        # Backup, Restore, Verifier, Tamper-Test
+./tests/e2e.sh                                   # HTTP-End-to-End
+ADMIN_TOKEN=dev docker compose -f deploy/compose.yml up --build
+```
+
+| Pfad | Inhalt |
+|---|---|
+| `crates/core` | Schema, Kanonisierung, AES-256-GCM, Store, Archiv, ODM, Backup |
+| `crates/server` | Axum-API und statische PWA |
+| `crates/cli` | init, enroll, seed, export, verify, odm, backup, restore, shred, demo |
+| `verifier` | Unabhängige Prüfung in Go, nur Standardbibliothek |
+| `web` | PWA ohne npm, Offline-Queue, CSP |
+| `deploy` | Dockerfile, Compose, Caddy, Backup- und Restore-Skripte |
+
 ## Worum es geht
 
 Studien laufen bis heute überwiegend auf Papier: Ein Prüfbogen (CRF) wird am Zentrum
@@ -29,6 +48,7 @@ mehr und nicht weniger:
 | Datei | Inhalt |
 |---|---|
 | [docs/STATUS.md](docs/STATUS.md) | **Einstieg:** Wo das Projekt steht und was nur du entscheiden kannst |
+| [docs/delivery-report.md](docs/delivery-report.md) | Lieferbericht: 38/35/45, Nachweise, Abweichungen |
 | [docs/decisions.md](docs/decisions.md) | Entscheidungsregister inkl. intern getroffener Entscheidungen |
 | [docs/adoption.md](docs/adoption.md) | Was ein Zentrum braucht, um von Papier zu wechseln |
 | [docs/deployment.md](docs/deployment.md) | Compose/K8s, Container-Regeln, Backup-Matrix, Restore-Szenarien |
