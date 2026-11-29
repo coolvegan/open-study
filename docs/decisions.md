@@ -47,6 +47,8 @@ Bedenken nicht ausräumen, wird es als Restrisiko im Register geführt — nicht
 | I-10 | CSV in P1, PDF/A erst P2 | I | ja |
 | I-11 | ISO 13485 als Prüfliste, **keine** Zertifizierung | I | ja |
 | I-12 | Adoption ist Teil von P1: Parallelbetrieb, Export, Support, Exit | I | ja |
+| I-13 | Deployment: Compose in P1, Kubernetes ab P2, gemeinsames Image | I | ja |
+| I-14 | Backup nach 3-2-1-1-0, eigener Backup-Schlüssel, monatlicher Restore | I | ja |
 | O-01 | Phase-1-Scope unterschreiben (Indikation, Land, Zentrum) | O | — |
 | O-02 | Rollen besetzen: PI, DPO, QA, zweiter Operateur | O | — |
 | O-03 | Budget und Zeitrahmen freigeben | O | — |
@@ -167,6 +169,32 @@ unterschreibt er nicht — unabhängig von der Qualität.
 jederzeitiger Vollexport, Support mit 15-Minuten-Ziel und Exit-Klausel. Der Export ist
 damit kein Feature, sondern die Versicherung des Kunden. **Restrisiko:** Support kostet
 Geld und ist im Budget O-03 noch nicht abgebildet.
+
+### I-13 — Compose in P1, Kubernetes ab P2
+
+**These (PL):** Compose ist in einem Tag deployt und jeder versteht es.
+
+**Antithese (RR/TB):** Compose hat kein Self-Healing und keine NetworkPolicies; bei
+mehreren Zentren wird Deployen zur Handarbeit. K8s bringt dafür etcd, Ingress und ein
+eigenes Backup-Problem mit.
+
+**Synthese (TB):** Ein Image, zwei Laufzeiten. P1 Compose, P2 K8s, Migration als
+Manifest-Wechsel. Postgres bleibt in beiden Phasen außerhalb des Orchestrierers oder als
+eigener Stateful-Dienst mit logischem Backup. **Restrisiko:** Zwei Laufzeiten müssen
+getestet werden, sonst driftet die Konfiguration.
+
+### I-14 — Backup-Regel
+
+**These (PL):** Täglicher Dump genügt.
+
+**Antithese (RR):** Ohne Offline-Kopie ist Ransomware ein Totalverlust; ohne getrennten
+Backup-Schlüssel ist ein KMS-Verlust ein Datenverlust; ohne Restore-Test ist der RTO
+Fantasie.
+
+**Synthese (TB):** 3-2-1-1-0, eigener Backup-Schlüssel, monatlicher automatischer Restore
+mit Verifier-Prüfung, jährliche menschliche Übung, absichtlich fehlschlagender Test.
+**Restrisiko:** Keydir-Verlust ist nicht behebbar — er wird getrennt verwahrt und monatlich
+mit Canary geprüft.
 
 ### I-11 — ISO 13485 als Prüfliste
 

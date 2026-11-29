@@ -31,6 +31,7 @@ mehr und nicht weniger:
 | [docs/STATUS.md](docs/STATUS.md) | **Einstieg:** Wo das Projekt steht und was nur du entscheiden kannst |
 | [docs/decisions.md](docs/decisions.md) | Entscheidungsregister inkl. intern getroffener Entscheidungen |
 | [docs/adoption.md](docs/adoption.md) | Was ein Zentrum braucht, um von Papier zu wechseln |
+| [docs/deployment.md](docs/deployment.md) | Compose/K8s, Container-Regeln, Backup-Matrix, Restore-Szenarien |
 | [docs/requirements.md](docs/requirements.md) | **Normativ:** Anforderungs-IDs, Abnahmekriterien, Prüfmethoden, Phasen |
 | [docs/spec.md](docs/spec.md) | Design und Begründung: Architektur, Datenmodell, Blinding, DSGVO, Papier-Brücke |
 | [docs/synthesis.md](docs/synthesis.md) | These / Antithese / Synthese pro Designentscheidung |

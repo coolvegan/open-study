@@ -245,6 +245,11 @@ Grundlage: `access-matrix.md`. Bei Widerspruch gilt die Matrix.
 | REQ-OPS-06 | Das System MUSS ein Degradations-Runbook für Ausfall des Orchestrators bereitstellen. | P1 | M | Papierweg und Fristenliste sind geübt. | D |
 | REQ-OPS-07 | Das System MUSS jedes Release mit SBOM und Hash dokumentieren. | P1 | M | SBOM liegt je Release vor. | I |
 | REQ-OPS-08 | Das System SOLLTE Monitoring für Verfügbarkeit, Sync-Rückstand und fehlgeschlagene Validierungen bereitstellen. | P1 | S | Dashboard oder Alarm existiert. | D |
+| REQ-OPS-09 | Container-Images MÜSSEN per Digest gepinnt, signiert, non-root und mit read-only Rootfs betrieben werden; SBOM liegt je Release vor. | P1 | M | `cosign verify` erfolgreich; SBOM vorhanden. | T |
+| REQ-OPS-10 | Datenbanken DÜRFEN keinen Netzwerk-Port veröffentlichen (Compose: gemeinsamer Namespace; K8s: keine Service, nur NetworkPolicy). | P1 | M | Port-Scan findet keinen DB-Port. | T |
+| REQ-OPS-11 | Das System MUSS die Backup-Matrix nach 3-2-1-1-0 erfüllen, mit eigenem Backup-Schlüssel getrennt vom Operations-KEK. | P1 | M | Matrix vollständig; Schlüssel getrennt verwahrt. | I |
+| REQ-OPS-12 | Jeder Restore MUSS durch den Verifier geprüft und monatlich automatisch geübt werden; jährlich menschlich. | P1 | M | 12 von 12 Monatstests, 1 Jahresübung protokolliert. | D |
+| REQ-OPS-13 | Dasselbe Image MUSS unter Compose und Kubernetes laufen; ein Laufzeitwechsel DARF keine Code-Änderung erfordern. | P2 | M | Image-Wechsel ohne Rebuild, Health-Endpunkte identisch. | T |
 
 ---
 
@@ -334,7 +339,7 @@ Risikobewertung und einen Eintrag in der Traceability-Matrix.
 | Schnittstellen | REQ-IF-01…05 | T-IF-01…05 |
 | Sicherheit | REQ-SEC-01…09 | T-SEC-01…09 |
 | Datenschutz | REQ-PRIV-01…07 | T-PRIV-01…07 |
-| Betrieb | REQ-OPS-01…08 | T-OPS-01…08 |
+| Betrieb | REQ-OPS-01…13 | T-OPS-01…13 |
 | NFR | REQ-NFR-01…06 | T-NFR-01…06 |
 | Regulatorik | REQ-REG-01…06 | Inspektion |
 | Adoption | REQ-ADP-01…13 | T-ADP-01…13, Demonstration |

@@ -32,6 +32,8 @@ Nicht vorhanden: Code, Tests, Verträge, Unterschriften, Besetzungen.
 | Speicher | Postgres nur über Socket; Archiv als tar + NDJSON |
 | Supply Chain | Baseline plus dokumentierte Risikoakzeptanz |
 | Adoption | Parallelbetrieb, Vollexport, Support, Exit sind P1-Anforderungen |
+| Deployment | Docker Compose in P1, Kubernetes ab P2, ein Image |
+| Backup | 3-2-1-1-0, eigener Schlüssel, monatlicher Restore-Test |
 | Rollen | technische Leitung ja; klinischer Sponsor, DPO, QA nein |
 
 Details und Begründungen: [decisions.md](decisions.md).
@@ -40,10 +42,11 @@ Details und Begründungen: [decisions.md](decisions.md).
 
 ## 3. Was ich ohne Rückfrage entschieden habe
 
-Zwölf Punkte, alle umkehrbar und alle mit Restrisiko notiert — zum Beispiel
+Vierzehn Punkte, alle umkehrbar und alle mit Restrisiko notiert — zum Beispiel
 Aggregationsschwelle k = 10, Sponsor ohne Login in P1, Freitext standardmäßig aus,
 keine Kompakierung in P1, Anker doppelt (Zeitstempel plus WORM), Adoption als
-P1-Anforderung (Parallelbetrieb, Export, Support, Exit).
+P1-Anforderung (Parallelbetrieb, Export, Support, Exit), Compose vor Kubernetes,
+Backup nach 3-2-1-1-0.
 
 Wenn dir eine davon nicht passt: sag die ID, sie wird geändert. Keine Diskussion nötig.
 
